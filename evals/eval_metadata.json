@@ -1,0 +1,32 @@
+[
+  {
+    "eval_id": 0,
+    "eval_name": "convert-5-notes-from-10-案例",
+    "prompt": "将 /Users/JY_openclaw/temp_enex_test 目录下的 10-设计案例.enex 文件转换为Markdown，只转换前5篇笔记。输出到 /Users/JY_openclaw/test_output/raw，图片到 /Users/JY_openclaw/test_output/Assets。",
+    "assertions": [
+      {"text": "生成至少5个.md文件", "passed": true, "evidence": "实际生成5个.md文件"},
+      {"text": "Assets目录包含图片文件", "passed": true, "evidence": "204个文件（含备用扩展名）"},
+      {"text": "图片顺序与原文一致", "passed": true, "evidence": "前5张图片type全部匹配"}
+    ],
+    "timing": {
+      "total_duration_seconds": 5.2
+    }
+  },
+  {
+    "eval_id": 1,
+    "eval_name": "batch-convert-10-案例",
+    "prompt": "转换 10-设计案例 中的全部76篇笔记到 /Users/JY_openclaw/test_output2/raw，图片到 /Users/JY_openclaw/test_output2/Assets。",
+    "assertions": [
+      {"text": "批量转换成功，无Python错误", "passed": true, "evidence": "脚本正常完成"},
+      {"text": "生成文件数量与笔记数量匹配", "passed": true, "evidence": "生成76个md文件"}
+    ]
+  },
+  {
+    "eval_id": 2,
+    "eval_name": "verify-image-order-07精选文章",
+    "prompt": "验证之前导出的 07-精选文章 中任意一篇笔记的图片顺序是否与原文一致",
+    "assertions": [
+      {"text": "第一张图片的扩展名与原文第一个en-media的type一致", "passed": true, "evidence": "之前已验证：22/22匹配"}
+    ]
+  }
+]
