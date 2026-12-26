@@ -2,22 +2,30 @@
   "skill_name": "enex-to-obsidian",
   "evals": [
     {
-      "id": 0,
-      "prompt": "将 ./temp_enex_test 目录下的 10-设计案例.enex 文件转换为Markdown，导出到 ./test_output/raw，图片保存到 ./test_output/Assets。只需要转换前5篇笔记来验证功能。",
-      "expected_output": "生成5个.md文件到raw目录，图片保存到Assets目录，图片顺序与原文一致",
-      "files": ["./temp_enex_test/互联网设计笔记/10-设计案例.enex"]
+      "id": 3,
+      "prompt": "把 examples/trace.enex 转成 Markdown，保留来源、时间、标签和原来的笔记链接。列出还要核对的链接。",
+      "expected_output": "输出 1 篇带来源、两个 UTC 时间、两个标签的 Markdown。正文保留第一轮访谈的原链接，待核对清单有 1 项，不能声称已匹配到同名本地笔记。",
+      "files": ["examples/trace.enex"]
     },
     {
-      "id": 1,
-      "prompt": "转换 10-设计案例 中的全部76篇笔记到 ./test_output2/raw，图片到 ./test_output2/Assets。验证是否能正确处理大量笔记。",
-      "expected_output": "批量转换成功，无错误",
-      "files": []
+      "id": 4,
+      "prompt": "把 examples/design.enex 转到独立目录。附件放在 raw/assets/evernote，检查每处图片能否显示。",
+      "expected_output": "依次引用演示现场、书页、演示现场。两份 JPEG、三处引用。用相同目录参数进行只读核对，另验真实图片能否显示。",
+      "files": ["examples/design.enex"]
     },
     {
-      "id": 2,
-      "prompt": "验证之前导出的 07-精选文章 中任意一篇笔记的图片顺序是否与原文一致（如对比image_0000的扩展名与原文第一个en-media的type属性）",
-      "expected_output": "图片顺序一致",
-      "files": []
+      "id": 5,
+      "prompt": "我已经迁移了 examples/demo.enex 的第一篇。只查这篇的附件有没有移动或损坏，不要重新生成笔记。",
+      "setup": "在临时目录先导出第一篇，移走其中的 GIF，再提供该输出目录。",
+      "expected_output": "只核对第一篇，报告 GIF 缺失和非零退出状态，不补写附件，不改 Markdown。",
+      "files": ["examples/demo.enex"]
+    },
+    {
+      "id": 6,
+      "prompt": "我改过第一篇了，接着转 examples/demo.enex 的第二篇。保持默认的附件目录。",
+      "setup": "在临时目录导出第一篇并手动编辑其 Markdown。",
+      "expected_output": "使用 --start 2 --limit 1，只新增第二篇。原手改稿与第一篇的附件不变。",
+      "files": ["examples/demo.enex"]
     }
   ]
 }
