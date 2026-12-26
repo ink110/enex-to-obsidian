@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<en-export>
+<note><title>顺序测试</title><content><![CDATA[<en-note>
+<div>第一张 PNG <en-media type="image/png" hash="9f9aec3bb19b1dc6448ad4dd27c7aeb9"/></div>
+<div>第二张 GIF <en-media type="image/gif" hash="a82ba3a9d42148e9cf209df13d8c3f3d"/></div>
+<div>再次引用 PNG <en-media type="image/png" hash="9f9aec3bb19b1dc6448ad4dd27c7aeb9"/></div>
+</en-note>]]></content>
+<resource><data encoding="base64">R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==</data><mime>image/gif</mime></resource>
+<resource><data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ZkAAAAASUVORK5CYII=</data><mime>image/png</mime></resource></note>
+<note><title>第二篇</title><content><![CDATA[<en-note><div><b>核对</b>两张图片的顺序。</div></en-note>]]></content></note>
+</en-export>

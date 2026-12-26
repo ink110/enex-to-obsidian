@@ -1,89 +1,46 @@
-# ENEX to Obsidian 转换技能
+[![ENEX to Obsidian · 印象笔记迁移](.github/cover.png)](https://ink110.github.io/ink110/#enex-to-obsidian)
 
-将 Evernote ENEX 导出文件转换为 Obsidian Markdown 格式的 Claude Code 技能。
+**[查看图片顺序 ↗](https://ink110.github.io/ink110/#enex-to-obsidian)**　·　[示例文件](examples/demo.enex)　·　[Claude Code 技能](SKILL.md)　·　[Ink 的全部作品](https://ink110.github.io/ink110/)
 
-## 功能特性
+# ENEX to Obsidian
 
-- 📄 从印象笔记/ENEX导出转换为Obsidian
-- 🖼️ 保持图片在原文中的正确顺序（使用MD5 hash匹配）
-- 🔧 提取并保存内嵌图片
-- 📝 修复HTML标签为Markdown
-- 🧹 清理乱码和混乱符号
-- ⏭️ 支持分批导出，每10篇确认后继续
+把印象笔记或 Evernote 导出的 ENEX 文件分批转成 Markdown。即使附件在文件里排错了顺序，正文里的图片也会按原来的引用位置出现。
 
-## 触发关键词
+*Convert Evernote exports into Markdown and local attachments in reading order. Python 3.9+, no external packages.*
 
-`转md`、`导出印象笔记`、`enex转md`、`印象笔记导出`
-
-## 核心原理
-
-### 问题：图片顺序错乱
-
-ENEX文件中，en-media标签引用的资源顺序与XML中resource元素的顺序不一致。常见的错误做法：
-- ❌ 按XML中resource的原始顺序匹配
-- ❌ 按类型（gif/png）分组后再分配
-
-### 解决方案：MD5 hash匹配
-
-1. 计算每个resource的MD5 hash
-2. 与en-media标签中的hash值进行匹配
-3. 确保每个引用对应正确的图片
-
-## 安装
-
-### 方式1：克隆仓库
+## 先转两篇示例
 
 ```bash
-git clone https://github.com/你的用户名/enex-to-obsidian.git ~/.claude/skills/enex-to-obsidian
+git clone https://github.com/ink110/enex-to-obsidian.git
+cd enex-to-obsidian
+python3 convert.py examples/demo.enex --out demo-output
 ```
 
-### 方式2：手动复制
+打开 `demo-output/raw/0001_顺序测试.md`。示例中先存 GIF，再存 PNG，正文却按 **PNG → GIF → PNG** 引用。转换器按正文里的资源标识查找文件，因此有三处图片引用，`Assets/` 中只有两个文件。示例用微小图片验证顺序，可以直接查看 Markdown 源码。
 
-将技能文件夹复制到你的 Claude Code skills 目录。
+## 迁移自己的笔记
 
-## 使用方法
-
-1. 准备好ENEX文件（从印象笔记导出或已有）
-2. 调用技能，输入ENEX文件路径和输出目录
-3. 技能会自动：
-   - 解析ENEX结构
-   - 通过hash匹配转换图片
-   - 生成Markdown文件
-   - 清理乱码
-
-## 输出格式
-
-```
-输出目录/
-├── raw/              # Markdown文件
-│   ├── 0000_note_title.md
-│   └── ...
-└── Assets/           # 图片资源
-    ├── image_0000.png
-    ├── image_0000.jpg  # 备用扩展名
-    └── ...
-```
-
-## 依赖工具
-
-- Python 3.x
-- evernote-backup（可选，如需从印象笔记导出）
+保留 ENEX 原件，选择一个空目录。下面两条命令分别处理第 1 至 10 篇和第 11 至 20 篇。先核对第一批的图片与正文，再继续。
 
 ```bash
-pip install evernote-backup
+python3 convert.py "笔记.enex" --out "迁移结果" --start 1 --limit 10
+python3 convert.py "笔记.enex" --out "迁移结果" --start 11 --limit 10
 ```
 
-## 技术细节
+- 将 `raw/` 和 `Assets/` 一起移入同一个 Obsidian 目录，保留相对位置。相同内容的附件会复用。
+- 已有同名笔记时停止，保留原文件。缺失引用标成「【附件缺失】」，退出状态为非零。检查源文件后，换一个空目录重试。
+- 支持常见段落、标题、加粗、外链和多种图片。无法识别的附件类型以 `.bin` 留存。复杂表格、加密内容、手写笔迹、自定义排版和笔记元数据需要另行核对。
 
-- 使用正则表达式解析ENEX（XML解析会丢失en-media标签）
-- 通过MD5 hash确保图片顺序正确
-- 支持图片备用扩展名（png/jpg/gif）
-- 自动清理Markdown中的乱码
+## 在 Claude Code 中使用
+
+```bash
+git clone https://github.com/ink110/enex-to-obsidian.git ~/.claude/skills/enex-to-obsidian
+```
+
+告诉助手「把这份 ENEX 的前 5 篇转成 Markdown，输出到新目录，检查图片顺序」。无需账号或联网即可处理已有导出文件。
+
+运行 `python3 test_convert.py` 可验证图序、重复引用、防覆盖和分批继续。
 
 ## 许可证
 
 MIT License
-
-## 作者
-
-创建于 2026-04-11
