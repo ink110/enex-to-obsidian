@@ -18,6 +18,14 @@ python3 convert.py examples/demo.enex --out demo-output
 
 打开 `demo-output/raw/0001_顺序测试.md`。示例中先存 GIF，再存 PNG，正文却按 **PNG → GIF → PNG** 引用。转换器按正文里的资源标识查找文件，因此有三处图片引用，`Assets/` 中只有两个文件。打开阅读视图，依次会看到蓝色 PNG、棕色 GIF、蓝色 PNG。
 
+## 用两张界面图验证顺序
+
+[设计笔记示例](examples/design.enex)里有两张图，附件先存书页，再存演示现场。转换后打开第一篇笔记，应该依次看到演示现场、书页、演示现场。第一处和第三处引用同一张图。
+
+```bash
+python3 convert.py examples/design.enex --out design-output
+```
+
 ## 迁移自己的笔记
 
 保留 ENEX 原件，选择一个空目录。下面两条命令分别处理第 1 至 10 篇和第 11 至 20 篇。先核对第一批的图片与正文，再继续。
