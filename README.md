@@ -1,10 +1,19 @@
 [![ENEX to Obsidian · 印象笔记迁移](.github/cover.png)](https://ink110.github.io/ink110/#enex-to-obsidian)
 
-**[看图序演示 ↗](https://ink110.github.io/ink110/#enex-to-obsidian)** · [先试一篇](#先试一篇) · [只查附件](#只查附件) · [Skill](SKILL.md)
+<p align="center">
+  <strong><a href="https://ink110.github.io/ink110/#enex-to-obsidian">看图序演示 ↗</a></strong>　·　
+  <a href="#先试一篇">快速试用</a>　·　
+  <a href="#只查附件">只查附件</a>　·　
+  <a href="SKILL.md">Skill</a>
+</p>
 
 # ENEX to Obsidian
 
-把印象笔记和 Evernote 的 ENEX 文件转成 Obsidian 笔记。**图片留在原来的段落旁，收藏的文章也能带着出处搬家。** 只需 Python 3.9 或更高版本，转换过程在本机完成，不用登录或安装第三方包。
+**把印象笔记 / Evernote 的 ENEX 文件离线转成 Obsidian Markdown，图序不乱、出处不丢。**
+
+解决迁移时常见的「插图错位、重复图片占空间、来源链接和标签丢失」问题。支持分批转换、可选保留来源元数据与内链待核对清单，以及只读校验附件完整性。
+
+`纯本地离线` · `无需登录 / 零第三方包` · `Python 3.9+` · `支持 Claude Code Skill`
 
 *Convert Evernote exports locally. Keep images in reading order, preserve optional source metadata and check attachments without rewriting your notes.*
 
