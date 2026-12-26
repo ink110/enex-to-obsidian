@@ -16,7 +16,7 @@ cd enex-to-obsidian
 python3 convert.py examples/demo.enex --out demo-output
 ```
 
-打开 `demo-output/raw/0001_顺序测试.md`。示例中先存 GIF，再存 PNG，正文却按 **PNG → GIF → PNG** 引用。转换器按正文里的资源标识查找文件，因此有三处图片引用，`Assets/` 中只有两个文件。示例用微小图片验证顺序，可以直接查看 Markdown 源码。
+打开 `demo-output/raw/0001_顺序测试.md`。示例中先存 GIF，再存 PNG，正文却按 **PNG → GIF → PNG** 引用。转换器按正文里的资源标识查找文件，因此有三处图片引用，`Assets/` 中只有两个文件。打开阅读视图，依次会看到蓝色 PNG、棕色 GIF、蓝色 PNG。
 
 ## 迁移自己的笔记
 
